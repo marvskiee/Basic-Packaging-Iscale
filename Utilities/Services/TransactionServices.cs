@@ -279,8 +279,8 @@ namespace ISCALE.Utilities.Services
 
                             itemCommand.CommandText = @"
                                  INSERT INTO tbl_transaction_items 
-                                 (JobId, TempId, Weight, IsDeleted, Status, CreatedAt)
-                                 VALUES (@jobId, @tempId, @weight, @isDeleted, @status, @createdAt);";
+                                 (JobId, TempId, Weight, IsDeleted, Status)
+                                 VALUES (@jobId, @tempId, @weight, @isDeleted, @status);";
 
                             itemCommand.Parameters.Clear();
                             itemCommand.Parameters.AddWithValue("@jobId", newTransaction.JobId);
@@ -288,7 +288,6 @@ namespace ISCALE.Utilities.Services
                             itemCommand.Parameters.AddWithValue("@weight", transactionItem.Weight);
                             itemCommand.Parameters.AddWithValue("@isDeleted", transactionItem.IsDeleted);
                             itemCommand.Parameters.AddWithValue("@status", transactionItem.Status);
-                            itemCommand.Parameters.AddWithValue("@createdAt", transactionItem.DateCreated);
 
                             await itemCommand.ExecuteNonQueryAsync();
 
@@ -372,7 +371,8 @@ namespace ISCALE.Utilities.Services
                 {
                     var filters = new List<string>
                     {
-                        "tt.CreatedAt BETWEEN @startDate AND @endDate AND DeleteNote IS NOT NULL",
+                        "tt.CreatedAt BETWEEN @startDate AND @endDate",
+                        "Status = @status",
                     };
 
                     if (!string.IsNullOrEmpty(payload.Weigher))
@@ -389,6 +389,8 @@ namespace ISCALE.Utilities.Services
                                     td.ItemId, td.ItemCode, td.InternalReference, td.ItemDescription, td.ItemUpperLimit, td.ItemLowerLimit, td.SupervisorId,td.ScheduleShift, td.SupervisorName, td.CreatedAt as DetailsCreatedAt
                                     FROM tbl_transactions as tt INNER JOIN tbl_transaction_details as td ON tt.JobId = td.JobId
                                     WHERE " + string.Join(" AND ", filters);
+
+                    command.Parameters.AddWithValue("@status", "completed");
                     command.Parameters.AddWithValue("@startDate", payload.StartDate);
                     command.Parameters.AddWithValue("@endDate", payload.EndDate);
 

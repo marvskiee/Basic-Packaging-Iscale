@@ -458,7 +458,7 @@ namespace ISCALE.MVVM.ViewModel
                 CurrentTransaction.CreatedAt = createdAt;
                 CurrentTransaction.Item = isRecoveryMode ? _recoverTransaction.Item : null;
                 CurrentTransaction.TransactionId = transactionId;
-
+                CurrentTransaction.DeleteNote = string.Empty;
                 if (!isRecoveryMode) CurrentTransaction.TransactionItems.Clear();
                 CurrentTransaction.TransactionItems.CollectionChanged -= OnTransactionItemsChanged;
                 CurrentTransaction.TransactionItems.CollectionChanged += OnTransactionItemsChanged;

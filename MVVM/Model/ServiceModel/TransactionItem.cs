@@ -1,6 +1,8 @@
-﻿using MVVMCORE;
+﻿using Formatter.Helper;
+using MVVMCORE;
 using System.Windows;
 using System.Windows.Media;
+
 namespace ISCALE.MVVM.Model
 {
     public class TransactionItem : ViewModelBase
@@ -34,9 +36,9 @@ namespace ISCALE.MVVM.Model
 			set { _status = value; OnPropertyChanged(); }
 		}
 
-        public DateTime DateCreated = DateTime.Now.ToLocalTime();
+        public DateTime DateCreated = DateTime.UtcNow;
 
-        public string DateCreatedString => DateCreated.ToString("hh:mm:ss:fff tt");
+        public string DateCreatedString =>  DateTimeHelper.DateUtcToLocal(DateCreated);
 
         private Brush _statusForeground;
 		public Brush StatusForeground

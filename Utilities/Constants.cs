@@ -9,7 +9,7 @@ namespace ISCALE.Utilities
     {
         
         public static readonly bool DEMO = false;
-        public static readonly string APP_VERSION = "1.3.1";
+        public static readonly string APP_VERSION = "1.3.2";
         
         // APPDATA DIRECTORIES
         public static readonly string[] ADMIN_APPDATA = { "\\Logs", "\\Reports"};

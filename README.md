@@ -48,3 +48,7 @@
 ## Version 1.3.1
 	### Operator Page
 		+ Fix Bug: Disabled scale captured in Logout Modal and Finish Transaction
+## Version 1.3.2
+	### Operator Page
+		+ Fix Bug: Clean Delete Note Field
+		+ Change TransactionItem Model DateCreated to UTC and define DateCreatedString display Lcoal Time
